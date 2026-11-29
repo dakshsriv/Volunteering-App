@@ -68,3 +68,8 @@ model BlockedAttempt {
   reason      String
   createdAt   DateTime @default(now())
 }
+
+model InternalAnonymousId {
+  anonymousId String   @id
+  createdAt   DateTime @default(now())
+}
