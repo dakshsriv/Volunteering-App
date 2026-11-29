@@ -13,7 +13,7 @@ export function HoursCalculator() {
   const weeksLeft = weekly > 0 ? Math.ceil(remaining / weekly) : null;
 
   return (
-    <div className="rounded-3xl border border-sky-100 bg-white/90 p-6 shadow-[0_20px_60px_rgba(91,140,255,0.14)] backdrop-blur sm:p-8">
+    <div className="rounded-3xl border border-sky-100 bg-white/90 p-4 shadow-[0_20px_60px_rgba(91,140,255,0.14)] backdrop-blur sm:p-8">
       <h2 className="text-lg font-semibold text-slate-900">
         Graduation Hour Tracker
       </h2>

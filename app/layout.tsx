@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Volunteer Connect",
-  description: "A modern volunteering platform for discovering local opportunities.",
+  title: "40hours",
+  description: "Find volunteer opportunities in Oakville for high school students.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

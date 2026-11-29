@@ -26,6 +26,14 @@ export function OpportunityList({ opportunities }: OpportunityListProps) {
   const [minimumHours, setMinimumHours] = useState("");
   const [badgeFilter, setBadgeFilter] = useState("");
   const [shownFlags, setShownFlags] = useState<FlagBadge[]>([]);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
+  // Collapsing only applies on phones; the count keeps hidden filters noticeable.
+  const extraFilterClass = filtersOpen ? "" : "max-sm:hidden";
+  const activeFilterCount =
+    [dateFilter, minimumHours, categoryFilter, commitmentFilter, badgeFilter].filter(
+      Boolean
+    ).length + shownFlags.length;
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -88,12 +96,21 @@ export function OpportunityList({ opportunities }: OpportunityListProps) {
             placeholder="Search title, organization, or location"
             className="w-full rounded-xl border border-sky-200 bg-sky-50/50 px-4 py-2.5 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
           />
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((open) => !open)}
+            aria-expanded={filtersOpen}
+            className="w-full rounded-xl border border-sky-200 bg-white px-4 py-2.5 text-sm font-semibold text-sky-800 sm:hidden"
+          >
+            {filtersOpen ? "Hide filters" : "Filters"}
+            {activeFilterCount > 0 && ` (${activeFilterCount})`}
+          </button>
           <input
             type="date"
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value)}
             aria-label="Filter by date"
-            className="w-full rounded-xl border border-sky-200 bg-sky-50/50 px-4 py-2.5 text-sm text-slate-800 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
+            className={`w-full rounded-xl border border-sky-200 bg-sky-50/50 px-4 py-2.5 text-sm text-slate-800 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 ${extraFilterClass}`}
           />
           <input
             type="number"
@@ -102,12 +119,12 @@ export function OpportunityList({ opportunities }: OpportunityListProps) {
             onChange={(e) => setMinimumHours(e.target.value)}
             placeholder="Minimum hours"
             aria-label="Filter by minimum duration"
-            className="w-full rounded-xl border border-sky-200 bg-sky-50/50 px-4 py-2.5 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
+            className={`w-full rounded-xl border border-sky-200 bg-sky-50/50 px-4 py-2.5 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-sky-400 focus:ring-2 focus:ring-sky-100 ${extraFilterClass}`}
           />
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="w-full rounded-xl border border-sky-200 bg-sky-50/50 px-4 py-2.5 text-sm text-slate-800 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
+            className={`w-full rounded-xl border border-sky-200 bg-sky-50/50 px-4 py-2.5 text-sm text-slate-800 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 ${extraFilterClass}`}
           >
             <option value="">All categories</option>
             {VOLUNTEER_CATEGORIES.map((c) => (
@@ -120,7 +137,7 @@ export function OpportunityList({ opportunities }: OpportunityListProps) {
         <select
           value={commitmentFilter}
           onChange={(e) => setCommitmentFilter(e.target.value)}
-          className="w-full rounded-xl border border-sky-200 bg-sky-50/50 px-4 py-2.5 text-sm text-slate-800 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 sm:w-44"
+          className={`w-full rounded-xl border border-sky-200 bg-sky-50/50 px-4 py-2.5 text-sm text-slate-800 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 sm:w-44 ${extraFilterClass}`}
         >
           <option value="">All commitments</option>
           {COMMITMENT_TYPES.map((c) => (
@@ -132,7 +149,7 @@ export function OpportunityList({ opportunities }: OpportunityListProps) {
         <select
           value={badgeFilter}
           onChange={(e) => setBadgeFilter(e.target.value)}
-          className="w-full rounded-xl border border-sky-200 bg-sky-50/50 px-4 py-2.5 text-sm text-slate-800 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 sm:w-44"
+          className={`w-full rounded-xl border border-sky-200 bg-sky-50/50 px-4 py-2.5 text-sm text-slate-800 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 sm:w-44 ${extraFilterClass}`}
         >
           <option value="">All badges</option>
           {[...BADGES, ...FLAG_BADGES].map((b) => (
@@ -143,7 +160,9 @@ export function OpportunityList({ opportunities }: OpportunityListProps) {
         </select>
       </div>
 
-      <div className="flex flex-wrap items-center gap-4 rounded-3xl border border-sky-100 bg-white/80 px-4 py-3 text-sm text-slate-700 shadow-sm">
+      <div
+        className={`flex flex-wrap items-center gap-4 rounded-3xl border border-sky-100 bg-white/80 px-4 py-3 text-sm text-slate-700 shadow-sm ${extraFilterClass}`}
+      >
         <span className="font-medium">Show flagged listings:</span>
         {FLAG_BADGES.map((flag) => (
           <label key={flag} className="flex items-center gap-2">

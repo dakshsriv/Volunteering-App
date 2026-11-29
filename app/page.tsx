@@ -36,7 +36,7 @@ export default async function Home() {
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-10 sm:px-6 lg:px-8">
       <main className="w-full max-w-6xl space-y-8">
-        <section className="rounded-4xl border border-sky-100 bg-white/80 p-8 shadow-[0_20px_60px_rgba(91,140,255,0.14)] backdrop-blur transition-all duration-300 hover:shadow-[0_25px_70px_rgba(91,140,255,0.18)] sm:p-10 lg:p-14">
+        <section className="rounded-4xl border border-sky-100 bg-white/80 p-5 shadow-[0_20px_60px_rgba(91,140,255,0.14)] backdrop-blur transition-all duration-300 hover:shadow-[0_25px_70px_rgba(91,140,255,0.18)] sm:p-10 lg:p-14">
           <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
             <div className="space-y-6">
               <span className="inline-flex rounded-full bg-sky-100 px-3 py-1 text-sm font-medium text-sky-700 transition-colors duration-200 hover:bg-sky-200">
@@ -47,7 +47,7 @@ export default async function Home() {
                   Discover meaningful ways to give back.
                 </h1>
                 <p className="max-w-2xl text-lg leading-8 text-slate-600">
-                  A modern volunteering hub for finding local opportunities, joining inspiring causes, and making a real difference.
+                  Find volunteer opportunities in Oakville for high school students, and make a real difference.
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
