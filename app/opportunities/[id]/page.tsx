@@ -128,20 +128,22 @@ export default async function OpportunityPage({
               </section>
             </div>
 
-            <ApplyLink
-              opportunityId={opportunity.id}
-              href={opportunity.link}
-              className="mt-8 inline-flex rounded-full bg-sky-600 px-6 py-3 text-center font-medium text-white transition hover:bg-sky-700"
-            >
-              Apply externally
-            </ApplyLink>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ApplyLink
+                opportunityId={opportunity.id}
+                href={opportunity.link}
+                className="inline-flex justify-center rounded-full bg-sky-600 px-6 py-3 text-center font-medium text-white transition hover:bg-sky-700"
+              >
+                Apply externally
+              </ApplyLink>
 
-            <Link
-              href={`/opportunities/${opportunity.id}/edit`}
-              className="ml-3 mt-8 inline-flex rounded-full border border-sky-200 px-6 py-3 text-center font-medium text-sky-800 transition hover:bg-sky-50"
-            >
-              Edit listing
-            </Link>
+              <Link
+                href={`/opportunities/${opportunity.id}/edit`}
+                className="inline-flex justify-center rounded-full border border-sky-200 px-6 py-3 text-center font-medium text-sky-800 transition hover:bg-sky-50"
+              >
+                Edit listing
+              </Link>
+            </div>
 
             <FlagControls
               opportunityId={opportunity.id}
