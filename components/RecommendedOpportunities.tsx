@@ -81,6 +81,12 @@ export function RecommendedOpportunities({
         </a>
       </div>
 
+      {recommendations.length === 0 && (
+        <p className="rounded-3xl border border-dashed border-sky-200 bg-white/70 p-8 text-center text-slate-600">
+          No opportunities are listed right now. Check back soon.
+        </p>
+      )}
+
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-5">
         {recommendations.map((opportunity) => (
           <article

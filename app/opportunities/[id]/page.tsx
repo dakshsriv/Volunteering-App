@@ -7,7 +7,6 @@ import { BadgePill } from "@/components/BadgePill";
 import { DeleteButton } from "@/components/DeleteButton";
 import { OpportunityImageGallery } from "@/components/OpportunityImageGallery";
 import { FlagControls } from "@/components/FlagControls";
-import { DEMO_OPPORTUNITIES } from "@/lib/demoOpportunities";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -21,20 +20,12 @@ function formatEventDate(eventDate: Date | null) {
   }).format(eventDate);
 }
 
-async function getOpportunity(id: number): Promise<Opportunity | undefined> {
-  if (prisma) {
-    try {
-      const opportunity = await prisma.opportunity.findFirst({
-        where: { id, status: "approved" },
-      });
+async function getOpportunity(id: number): Promise<Opportunity | null> {
+  if (!prisma) return null;
 
-      if (opportunity) return opportunity;
-    } catch {
-      // Use demo data when the database is unavailable.
-    }
-  }
-
-  return DEMO_OPPORTUNITIES.find((opportunity) => opportunity.id === id);
+  return prisma.opportunity.findFirst({
+    where: { id, status: "approved" },
+  });
 }
 
 export default async function OpportunityPage({
@@ -45,7 +36,7 @@ export default async function OpportunityPage({
   const { id } = await params;
   const opportunityId = Number.parseInt(id, 10);
   const opportunity = Number.isNaN(opportunityId)
-    ? undefined
+    ? null
     : await getOpportunity(opportunityId);
 
   if (!opportunity) notFound();

@@ -1,8 +1,6 @@
 import type { Opportunity } from "@prisma/client";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { DEMO_OPPORTUNITIES } from "@/lib/demoOpportunities";
-import { seedOpportunities } from "@/lib/seed";
 import { HoursCalculator } from "@/components/HoursCalculator";
 import { RecommendedOpportunities } from "@/components/RecommendedOpportunities";
 
@@ -17,21 +15,10 @@ export default async function Home() {
         where: { status: "approved" },
         orderBy: { createdAt: "desc" },
       });
-
-      if (dbOpportunities.length === 0) {
-        await seedOpportunities();
-        dbOpportunities = await prisma.opportunity.findMany({
-          where: { status: "approved" },
-          orderBy: { createdAt: "desc" },
-        });
-      }
     } catch {
       dbOpportunities = [];
     }
   }
-
-  const opportunities =
-    dbOpportunities.length > 0 ? dbOpportunities : DEMO_OPPORTUNITIES;
 
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-10 sm:px-6 lg:px-8">
@@ -70,7 +57,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <RecommendedOpportunities opportunities={opportunities} />
+        <RecommendedOpportunities opportunities={dbOpportunities} />
 
         <section id="benefits" className="grid gap-6 md:grid-cols-3">
           {[

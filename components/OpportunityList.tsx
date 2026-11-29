@@ -185,7 +185,9 @@ export function OpportunityList({ opportunities }: OpportunityListProps) {
 
       {filtered.length === 0 ? (
         <div className="rounded-3xl border border-dashed border-sky-200 bg-white/70 p-10 text-center text-slate-600 shadow-sm">
-          No opportunities match your filters.
+          {opportunities.length === 0
+            ? "No opportunities are listed right now. Check back soon."
+            : "No opportunities match your filters."}
         </div>
       ) : (
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
