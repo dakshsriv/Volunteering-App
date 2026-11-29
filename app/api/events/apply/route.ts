@@ -1,8 +1,10 @@
 import { randomUUID } from "crypto";
 import { Prisma } from "@prisma/client";
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getClientIp, hashIp, rateLimit } from "@/lib/security";
+import { isTeamCookie, markInternal, TEAM_COOKIE_NAME } from "@/lib/teamTraffic";
 
 const APPLY_LIMIT_PER_USER = 3;
 const APPLY_LIMIT_PER_IP = 20;
@@ -46,6 +48,12 @@ export async function POST(request: Request) {
       { error: "Valid opportunityId and anonymousId are required" },
       { status: 400 }
     );
+  }
+
+  // Listed before anything else is saved, so no unlisted team activity is recorded.
+  const teamCookie = (await cookies()).get(TEAM_COOKIE_NAME)?.value;
+  if (isTeamCookie(teamCookie, process.env.TEAM_COOKIE_SECRET, Date.now())) {
+    await markInternal(prisma, anonymousId);
   }
 
   const ipHash = hashIp(getClientIp(request));
