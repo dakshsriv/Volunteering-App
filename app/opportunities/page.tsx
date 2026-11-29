@@ -1,5 +1,7 @@
 import type { Opportunity } from "@prisma/client";
+import { applyWhere } from "@/lib/metrics";
 import { prisma } from "@/lib/prisma";
+import { getInternalIds } from "@/lib/teamTraffic";
 import { OpportunityList } from "@/components/OpportunityList";
 import { SuggestOpportunityButton } from "@/components/SuggestOpportunityButton";
 
@@ -10,10 +12,11 @@ export default async function OpportunitiesPage() {
 
   if (prisma) {
     try {
+      const where = applyWhere(await getInternalIds(prisma));
       const rows = await prisma.opportunity.findMany({
         where: { status: "approved" },
         orderBy: { createdAt: "desc" },
-        include: { _count: { select: { applyEvents: true } } },
+        include: { _count: { select: { applyEvents: { where } } } },
       });
 
       dbOpportunities = rows.map(({ _count, ...opp }) => ({

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { applyWhere, blockedWhere, parseSince } from "@/lib/metrics";
 import { prisma } from "@/lib/prisma";
+import { getInternalIds } from "@/lib/teamTraffic";
 
 export async function GET() {
   if (!prisma) {
@@ -10,12 +12,16 @@ export async function GET() {
   }
 
   try {
+    const since = parseSince(process.env.METRICS_SINCE);
+    const internalIds = await getInternalIds(prisma);
+    const where = applyWhere(internalIds, since);
+
     const [activeUsers, applyEvents, blockedAttempts] = await Promise.all([
       prisma.applyEvent
-        .groupBy({ by: ["anonymousId"] })
+        .groupBy({ by: ["anonymousId"], where })
         .then((groups) => groups.length),
-      prisma.applyEvent.count(),
-      prisma.blockedAttempt.count(),
+      prisma.applyEvent.count({ where }),
+      prisma.blockedAttempt.count({ where: blockedWhere(internalIds, since) }),
     ]);
 
     return NextResponse.json({
