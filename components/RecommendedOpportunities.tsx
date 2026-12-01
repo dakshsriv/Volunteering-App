@@ -114,7 +114,8 @@ export function RecommendedOpportunities({
             )}
             <div className="mt-auto flex items-center justify-between gap-2 pt-5 text-sm">
               <span className="font-semibold text-slate-800">
-                {opportunity.hours} hours
+                {opportunity.hours}{" "}
+                {opportunity.hours === 1 ? "hour" : "hours"}
               </span>
               <ApplyLink
                 opportunityId={opportunity.id}
