@@ -14,6 +14,17 @@ export const dynamic = "force-dynamic";
 function formatEventDate(eventDate: Date | null) {
   if (!eventDate) return "Date to be confirmed";
 
+  if (
+    eventDate.getUTCHours() === 0 &&
+    eventDate.getUTCMinutes() === 0 &&
+    eventDate.getUTCSeconds() === 0
+  ) {
+    return new Intl.DateTimeFormat("en-CA", {
+      dateStyle: "full",
+      timeZone: "UTC",
+    }).format(eventDate);
+  }
+
   return new Intl.DateTimeFormat("en-CA", {
     dateStyle: "full",
     timeStyle: "short",
@@ -165,7 +176,8 @@ export default async function OpportunityPage({
                     Duration
                   </dt>
                   <dd className="mt-1 text-sm text-slate-700">
-                    {opportunity.hours} hours
+                    {opportunity.hours}{" "}
+                    {opportunity.hours === 1 ? "hour" : "hours"}
                   </dd>
                 </div>
               </div>

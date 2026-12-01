@@ -18,6 +18,26 @@ interface OpportunityListProps {
   opportunities: Opportunity[];
 }
 
+const PAGE_SIZE = 9;
+
+function formatOpportunityDate(eventDate: Date): string {
+  if (
+    eventDate.getUTCHours() === 0 &&
+    eventDate.getUTCMinutes() === 0 &&
+    eventDate.getUTCSeconds() === 0
+  ) {
+    return new Intl.DateTimeFormat("en-CA", {
+      dateStyle: "medium",
+      timeZone: "UTC",
+    }).format(eventDate);
+  }
+
+  return new Intl.DateTimeFormat("en-CA", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(eventDate);
+}
+
 export function OpportunityList({ opportunities }: OpportunityListProps) {
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
@@ -27,6 +47,10 @@ export function OpportunityList({ opportunities }: OpportunityListProps) {
   const [badgeFilter, setBadgeFilter] = useState("");
   const [shownFlags, setShownFlags] = useState<FlagBadge[]>([]);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [pagination, setPagination] = useState({
+    filterKey: "",
+    count: PAGE_SIZE,
+  });
 
   // Collapsing only applies on phones; the count keeps hidden filters noticeable.
   const extraFilterClass = filtersOpen ? "" : "max-sm:hidden";
@@ -34,6 +58,17 @@ export function OpportunityList({ opportunities }: OpportunityListProps) {
     [dateFilter, minimumHours, categoryFilter, commitmentFilter, badgeFilter].filter(
       Boolean
     ).length + shownFlags.length;
+  const paginationKey = JSON.stringify([
+    search,
+    categoryFilter,
+    commitmentFilter,
+    dateFilter,
+    minimumHours,
+    badgeFilter,
+    shownFlags,
+  ]);
+  const visibleCount =
+    pagination.filterKey === paginationKey ? pagination.count : PAGE_SIZE;
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -85,6 +120,7 @@ export function OpportunityList({ opportunities }: OpportunityListProps) {
     badgeFilter,
     shownFlags,
   ]);
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 rounded-3xl border border-sky-100 bg-white/80 p-4 shadow-sm sm:flex-row sm:items-center">
@@ -190,62 +226,89 @@ export function OpportunityList({ opportunities }: OpportunityListProps) {
             : "No opportunities match your filters."}
         </div>
       ) : (
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((opp) => (
-            <Link
-              key={opp.id}
-              href={`/opportunities/${opp.id}`}
-              className="flex h-full cursor-pointer flex-col rounded-3xl border border-sky-100 bg-white/80 p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-            >
-              <div className="mb-3 flex items-center justify-between gap-3">
-                <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-blue-900">
-                  {opp.category}
-                </span>
-                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
-                  {opp.commitment}
-                </span>
-              </div>
-              {opp.badges.length > 0 && (
-                <div className="mb-3 flex flex-wrap gap-2">
-                  {opp.badges.map((badge) => (
-                    <BadgePill key={badge} badge={badge} />
-                  ))}
+        <>
+          <p className="text-sm text-slate-600" aria-live="polite">
+            Showing {Math.min(visibleCount, filtered.length)} of{" "}
+            {filtered.length} opportunities
+          </p>
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {filtered.slice(0, visibleCount).map((opp) => (
+              <Link
+                key={opp.id}
+                href={`/opportunities/${opp.id}`}
+                className="flex h-full cursor-pointer flex-col rounded-3xl border border-sky-100 bg-white/80 p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <div className="mb-3 flex items-center justify-between gap-3">
+                  <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-blue-900">
+                    {opp.category}
+                  </span>
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+                    {opp.commitment}
+                  </span>
                 </div>
-              )}
-              <h2 className="text-xl font-semibold text-slate-900">
-                {opp.title}
-              </h2>
-              {Array.isArray(opp.imageLinks) && opp.imageLinks.length > 0 && (
-                <div className="mt-3">
-                  <OpportunityImageGallery
-                    imageLinks={opp.imageLinks}
-                    title={opp.title}
-                    compact
-                  />
+                {opp.badges.length > 0 && (
+                  <div className="mb-3 flex flex-wrap gap-2">
+                    {opp.badges.map((badge) => (
+                      <BadgePill key={badge} badge={badge} />
+                    ))}
+                  </div>
+                )}
+                <h2 className="text-xl font-semibold text-slate-900">
+                  {opp.title}
+                </h2>
+                {Array.isArray(opp.imageLinks) && opp.imageLinks.length > 0 && (
+                  <div className="mt-3">
+                    <OpportunityImageGallery
+                      imageLinks={opp.imageLinks}
+                      title={opp.title}
+                      compact
+                    />
+                  </div>
+                )}
+                <p className="mt-1 text-sm font-medium text-sky-700">
+                  {opp.organization}
+                </p>
+                {opp.eventDate && (
+                  <p className="mt-2 text-xs font-medium text-slate-500">
+                    Starts {formatOpportunityDate(opp.eventDate)}
+                  </p>
+                )}
+                <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-600">
+                  {opp.description}
+                </p>
+                {formatEditedLabel(opp.lastEditedAt, opp.lastEditedBy) && (
+                  <p className="mt-3 text-xs text-slate-500">
+                    {formatEditedLabel(opp.lastEditedAt, opp.lastEditedBy)}
+                  </p>
+                )}
+                <div className="mt-auto flex items-center justify-between pt-4">
+                  <p className="text-sm font-semibold text-slate-800">
+                    {opp.hours} {opp.hours === 1 ? "hour" : "hours"}
+                  </p>
+                  <span className="rounded-full bg-sky-100 px-4 py-2 text-sm font-medium text-sky-800">
+                    View details
+                  </span>
                 </div>
-              )}
-              <p className="mt-1 text-sm font-medium text-sky-700">
-                {opp.organization}
-              </p>
-              <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-600">
-                {opp.description}
-              </p>
-              {formatEditedLabel(opp.lastEditedAt, opp.lastEditedBy) && (
-                <p className="mt-3 text-xs text-slate-500">
-                  {formatEditedLabel(opp.lastEditedAt, opp.lastEditedBy)}
-                </p>
-              )}
-              <div className="mt-auto flex items-center justify-between pt-4">
-                <p className="text-sm font-semibold text-slate-800">
-                  {opp.hours} hours
-                </p>
-                <span className="rounded-full bg-sky-100 px-4 py-2 text-sm font-medium text-sky-800">
-                  View details
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
+              </Link>
+            ))}
+          </div>
+          {visibleCount < filtered.length && (
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={() =>
+                  setPagination({
+                    filterKey: paginationKey,
+                    count: Math.min(visibleCount + PAGE_SIZE, filtered.length),
+                  })
+                }
+                className="rounded-full border border-sky-200 bg-white px-6 py-3 text-sm font-semibold text-sky-800 shadow-sm transition hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+              >
+                Load more opportunities
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );
