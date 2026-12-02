@@ -147,6 +147,11 @@ export default async function OpportunityPage({
               </Link>
             </div>
 
+            <p className="mt-3 text-sm text-slate-500">
+              This is an external link and is not affiliated with HDSB. Be
+              careful when sharing personal information.
+            </p>
+
             <FlagControls
               opportunityId={opportunity.id}
               badges={opportunity.badges}
