@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import type { Opportunity } from "@prisma/client";
 import { FiMapPin, FiX } from "react-icons/fi";
 import { ApplyLink } from "./ApplyLink";
+import { ExternalLinkNotice } from "./ExternalLinkNotice";
 import { OpportunityImageGallery } from "./OpportunityImageGallery";
 
 interface OpportunityModalProps {
@@ -104,14 +105,17 @@ export function OpportunityModal({ opportunity, onClose }: OpportunityModalProps
           </p>
         </div>
 
-        <div className="mt-8 flex justify-end">
-          <ApplyLink
-            opportunityId={opportunity.id}
-            href={opportunity.link}
-            className="rounded-full bg-sky-600 px-6 py-3 text-center font-medium text-white transition hover:bg-sky-700"
-          >
-            Apply Externally
-          </ApplyLink>
+        <div className="mt-8 space-y-4">
+          <ExternalLinkNotice />
+          <div className="flex justify-end">
+            <ApplyLink
+              opportunityId={opportunity.id}
+              href={opportunity.link}
+              className="rounded-full bg-sky-600 px-6 py-3 text-center font-medium text-white transition hover:bg-sky-700"
+            >
+              Apply Externally
+            </ApplyLink>
+          </div>
         </div>
       </div>
     </div>

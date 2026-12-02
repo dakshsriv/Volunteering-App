@@ -11,6 +11,7 @@ import {
 } from "@/lib/clientPreferences";
 import { isFlagBadge } from "@/lib/opportunityOptions";
 import { ApplyLink } from "./ApplyLink";
+import { ExternalLinkNotice } from "./ExternalLinkNotice";
 import { OpportunityModal } from "./OpportunityModal";
 import { OpportunityImageGallery } from "./OpportunityImageGallery";
 
@@ -125,6 +126,7 @@ export function RecommendedOpportunities({
                 Apply
               </ApplyLink>
             </div>
+            <ExternalLinkNotice compact />
           </article>
         ))}
       </div>
