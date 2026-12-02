@@ -5,6 +5,7 @@ import { FiArrowLeft, FiCalendar, FiClock, FiMapPin } from "react-icons/fi";
 import { ApplyLink } from "@/components/ApplyLink";
 import { BadgePill } from "@/components/BadgePill";
 import { DeleteButton } from "@/components/DeleteButton";
+import { ExternalLinkNotice } from "@/components/ExternalLinkNotice";
 import { OpportunityImageGallery } from "@/components/OpportunityImageGallery";
 import { FlagControls } from "@/components/FlagControls";
 import { prisma } from "@/lib/prisma";
@@ -130,7 +131,11 @@ export default async function OpportunityPage({
               </section>
             </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8">
+              <ExternalLinkNotice />
+            </div>
+
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
               <ApplyLink
                 opportunityId={opportunity.id}
                 href={opportunity.link}
