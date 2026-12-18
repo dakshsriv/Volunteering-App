@@ -127,6 +127,7 @@ export default async function OpportunityPage({
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
               <ApplyLink
                 opportunityId={opportunity.id}
+                opportunityTitle={opportunity.title}
                 href={opportunity.link}
                 className="inline-flex justify-center rounded-full bg-sky-600 px-6 py-3 text-center font-medium text-white transition hover:bg-sky-700"
               >
