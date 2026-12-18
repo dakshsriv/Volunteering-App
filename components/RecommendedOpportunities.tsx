@@ -120,6 +120,7 @@ export function RecommendedOpportunities({
               </span>
               <ApplyLink
                 opportunityId={opportunity.id}
+                opportunityTitle={opportunity.title}
                 href={opportunity.link}
                 onClick={(event) => event.stopPropagation()}
                 className="rounded-full bg-sky-600 px-3 py-2 font-medium text-white transition hover:bg-sky-700"

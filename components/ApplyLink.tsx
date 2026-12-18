@@ -1,10 +1,12 @@
 "use client";
 
 import type { MouseEventHandler, ReactNode } from "react";
+import { track } from "@vercel/analytics";
 import { getAnonymousId } from "@/lib/clientPreferences";
 
 interface ApplyLinkProps {
   opportunityId: number;
+  opportunityTitle: string;
   href: string;
   className: string;
   children: ReactNode;
@@ -13,6 +15,7 @@ interface ApplyLinkProps {
 
 export function ApplyLink({
   opportunityId,
+  opportunityTitle,
   href,
   className,
   children,
@@ -20,6 +23,7 @@ export function ApplyLink({
 }: ApplyLinkProps) {
   function trackApplication(event: React.MouseEvent<HTMLAnchorElement>) {
     onClick?.(event);
+    track("apply_click", { opportunityId, opportunityTitle });
 
     const anonymousId = getAnonymousId();
     if (!anonymousId) return;

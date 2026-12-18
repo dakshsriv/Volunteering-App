@@ -10,12 +10,13 @@ const APPLY_LIMIT_PER_USER = 3;
 const APPLY_LIMIT_PER_IP = 20;
 const WINDOW_MS = 60_000;
 
-async function logBlocked(anonymousId: string | null, ipHash: string, reason: string) {
+// ipHash and userAgent columns are NOT NULL but intentionally left empty: no IP or browser data is stored.
+async function logBlocked(anonymousId: string | null, reason: string) {
   if (!prisma) return;
 
   try {
     await prisma.blockedAttempt.create({
-      data: { anonymousId, ipHash, reason },
+      data: { anonymousId, ipHash: "", reason },
     });
   } catch {
     // Logging a rejection must never break the request.
@@ -62,7 +63,7 @@ export async function POST(request: Request) {
     !rateLimit(`apply:user:${anonymousId}`, APPLY_LIMIT_PER_USER, WINDOW_MS) ||
     !rateLimit(`apply:ip:${ipHash}`, APPLY_LIMIT_PER_IP, WINDOW_MS)
   ) {
-    await logBlocked(anonymousId, ipHash, "rate_limit");
+    await logBlocked(anonymousId, "rate_limit");
     return NextResponse.json(
       { error: "Too many requests" },
       { status: 429 }
@@ -84,8 +85,8 @@ export async function POST(request: Request) {
         opportunityId,
         anonymousId,
         requestId,
-        ipHash,
-        userAgent: request.headers.get("user-agent") ?? "",
+        ipHash: "",
+        userAgent: "",
       },
     });
   } catch (error) {
@@ -93,7 +94,7 @@ export async function POST(request: Request) {
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === "P2002"
     ) {
-      await logBlocked(anonymousId, ipHash, "duplicate");
+      await logBlocked(anonymousId, "duplicate");
       return NextResponse.json({ ok: true, duplicate: true });
     }
     throw error;

@@ -110,6 +110,7 @@ export function OpportunityModal({ opportunity, onClose }: OpportunityModalProps
           <div className="flex justify-end">
             <ApplyLink
               opportunityId={opportunity.id}
+              opportunityTitle={opportunity.title}
               href={opportunity.link}
               className="rounded-full bg-sky-600 px-6 py-3 text-center font-medium text-white transition hover:bg-sky-700"
             >
