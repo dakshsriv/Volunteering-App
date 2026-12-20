@@ -20,7 +20,7 @@ export interface SourceConfig {
   id: string;
   name: string;
   baseUrl: string;
-  type: "rss" | "json";
+  type: "rss" | "json" | "html";
   consentStatus: "ok" | "denied" | "unknown";
   enabled: boolean;
   organization: string;

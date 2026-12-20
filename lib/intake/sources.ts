@@ -2,6 +2,21 @@ import type { SourceConfig } from "./types";
 
 export const SOURCES: SourceConfig[] = [
   {
+    id: "town-of-oakville-volunteer-opportunities",
+    name: "Town of Oakville Volunteer Opportunities",
+    baseUrl:
+      "https://www.oakville.ca/town-hall/careers/current-opportunities/volunteer-opportunities/",
+    type: "html",
+    consentStatus: "ok",
+    enabled: true,
+    organization: "Town of Oakville",
+    category: "Community",
+    location: "Oakville, ON",
+    defaultHours: 2,
+    defaultCommitment: "Flexible",
+    maxItems: 50,
+  },
+  {
     id: "example-community-feed",
     name: "Example Community Volunteer Feed",
     baseUrl: "https://example.com/volunteer-feed.xml",

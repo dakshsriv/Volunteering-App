@@ -310,6 +310,52 @@ const opportunities = [
     link: "https://www.haltonfoodforthought.com/get-involved",
     sourceUrl: "https://www.haltonfoodforthought.com/get-involved",
   },
+  {
+    title: "Family Day Celebration Volunteer",
+    organization: "Town of Oakville",
+    category: "Community",
+    commitment: "One-Time",
+    eventDate: new Date("2027-02-15T00:00:00.000Z"),
+    hours: 4,
+    description:
+      "Help the Town of Oakville deliver its Family Day celebrations by welcoming participants, assisting with activities, giving directions, and helping with event setup or cleanup. This one-day opportunity is open to high school students ages 14–18 and can count toward community involvement hours.",
+    requirements:
+      "Applications open December 18, 2026. Shifts are scheduled according to event needs; four hours is an estimate, so confirm the shift length and available roles when applying.",
+    location: "Town of Oakville Family Day event locations",
+    link: "https://www.oakville.ca/town-hall/careers/current-opportunities/volunteer-opportunities/",
+    sourceUrl:
+      "https://www.oakville.ca/town-hall/careers/current-opportunities/volunteer-opportunities/",
+  },
+  {
+    title: "Education Program Volunteer",
+    organization: "Oakville Galleries",
+    contactInfo: "volunteering@oakvillegalleries.com",
+    category: "Arts & Tech",
+    commitment: "Flexible",
+    hours: 2,
+    description:
+      "Support Oakville Galleries' year-round education programs by helping prepare art activities, engage participants, and create a welcoming experience for learners.",
+    requirements:
+      "Applications are accepted on an ongoing basis, with placements offered as opportunities become available. The galleries do not publish a minimum age or fixed shift length; contact them to confirm eligibility for high school students and current scheduling. Two hours is an estimate.",
+    location: "Oakville Galleries at Gairloch Gardens or Centennial Square",
+    link: "https://fs6.formsite.com/oakvillegalleries/etfjz8j56c/index",
+    sourceUrl: "https://www.oakvillegalleries.com/volunteer",
+  },
+  {
+    title: "Cam's Kids High School Ambassador",
+    organization: "Kids Help Phone",
+    category: "Community",
+    commitment: "Flexible",
+    hours: 2,
+    description:
+      "Join Kids Help Phone's student-led mental health awareness program. Ambassadors share support resources and promote mental wellness through digital advocacy, school chapters, and community initiatives. GTA high school students can apply; some activities may be in person.",
+    requirements:
+      "For high school students. Applicants complete Kids Help Phone's ambassador training, and volunteers under 18 need a parent or guardian signature. The application process can take several weeks and may pause during busy periods. The role does not publish a fixed time commitment; two hours is an estimate. Confirm online participation options and school approval for community involvement hours.",
+    location: "Online and participating schools across Canada, including the GTA",
+    link: "https://survey.alchemer-ca.com/s3/50291650/Cam-s-Kids-High-School-Ambassador-Application",
+    sourceUrl:
+      "https://kidshelpphone.ca/get-involved/programs-resources/cams-kids-ambassadors/",
+  }
 ];
 
 const legacyDemoLinks = [
